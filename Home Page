@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carlux | Porsche</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Orbitron:wght@600&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        overflow-x: hidden;
+        color: white;
+      }
+
+      header {
+      width: 100%;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 60px;
+        position: fixed;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: 18px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        background: linear-gradient(90deg, #eeede9, #e2c044, rgb(151, 153, 75));
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        -webkit-text-stroke: 0.5px #e2c044;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+
+      nav a {
+        color: white;
+        font-size: 16px;
+        text-decoration: none;
+        transition: 0.3s ease;
+        padding: 6px 14px;
+        border-radius: 6px;
+      }
+
+      nav a:hover,
+      nav a.active {
+        background-color: #ffffff20;
+      }
+
+      .list {
+        position: relative;
+      }
+
+      .listcars {
+        display: none;
+        position: absolute;
+        top: 40px;
+        background-color: rgba(0, 0, 0, 0.95);
+        padding: 10px 15px;
+        border-radius: 8px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        z-index: 999;
+        min-width: 160px;
+        opacity: 1;
+      }
+
+      .listcars a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 8px 5px;
+        transition: 0.3s ease;
+      }
+
+      .listcars a:hover {
+        color: #e2c044;
+      }
+
+      .list:hover .listcars {
+        display: block;
+        opacity: 1;
+      }
+      .Car {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+      }
+
+      .Car img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        filter: brightness(0.8);
+        z-index: 1;
+      }
+
+      .title1 {
+        position: absolute;
+        top: 30%;
+        left: 5%;
+        transform: translateY(-50%);
+        z-index: 2;
+      }
+      .title1 p {
+        font-size: 20px;
+        line-height: 1.6;
+        color: #f4f4f4;
+      }
+
+      .title1 p:first-child {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #ffffff;
+      }
+
+      .btn1 {
+        margin-top: 25px;
+        padding: 12px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        font-family: "Montserrat", sans-serif;
+        color: white;
+        background: linear-gradient(120deg, #e2c044, #1a1a1a);
+        border: 2px solid white;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn1:hover {
+        background: white;
+        color: black;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Carlux</div>
+      <nav>
+        <a href="Home.html">Home</a>
+        <a href="#">About</a>
+        <div class="list">
+          <a href="#">Cars</a>
+          <div class="listcars">
+            <a href="bmw.html">BMW</a>
+            <a href="#">Audi</a>
+            <a href="porshe.html">Porsche</a>
+            <a href="#">Mercedes</a>
+            <a href="#">Lamborghini</a>
+            <a href="#">Mclaren</a>
+          </div>
+        </div>
+
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <div class="Car">
+      <img src="Porsche718Cayman.jpg" alt="Porsche" />
+      <div class="title1">
+        <p>Porsche: The Pinnacle of Performance</p>
+        <p>Porsche is where breathtaking power meets iconic design.</p>
+        <button class="btn1" onclick="location.href='porshe.html';">
+          Explore
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carlux | Porsche</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Orbitron:wght@600&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        overflow-x: hidden;
+        color: white;
+        background-color: white;
+      }
+
+      header {
+        width: 100%;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 60px;
+        position: fixed;
+        top: 0;
+        z-index: 1000;
+        background-color: black;
+        backdrop-filter: blur(1px);
+      }
+
+      .logo {
+        font-family: "Orbitron", sans-serif;
+        font-size: 18px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        background: linear-gradient(
+          90deg,
+          rgb(232, 224, 224),
+          #ffffff,
+          rgb(238, 232, 232)
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        -webkit-text-stroke: 0.5px #f6f5f1;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+
+      nav a {
+        color: white;
+        font-size: 16px;
+        text-decoration: none;
+        transition: 0.3s ease;
+        padding: 6px 14px;
+        border-radius: 6px;
+      }
+
+      nav a:hover,
+      nav a.active {
+        background-color: #ffffff20;
+      }
+
+      .list {
+        position: relative;
+      }
+
+      .listcars {
+        display: none;
+        position: absolute;
+        top: 40px;
+        background-color: rgba(0, 0, 0, 0.95);
+        padding: 10px 15px;
+        border-radius: 8px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        z-index: 999;
+        min-width: 160px;
+      }
+
+      .listcars a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 8px 5px;
+        transition: 0.3s ease;
+      }
+
+      .listcars a:hover {
+        color: #e2c044;
+      }
+
+      .list:hover .listcars {
+        display: block;
+      }
+
+      .Car {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .Car img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        filter: brightness(0.8);
+        z-index: 1;
+      }
+
+      .heading {
+        color: black;
+        font-size: 25px;
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .cards-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        padding: 40px;
+      }
+
+      .card {
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        width: 500px;
+        padding: 30px;
+      }
+
+      .heading1 {
+        background-color: rgb(252, 249, 249);
+        display: inline-block;
+        padding: 5px 10px;
+        font-size: 12px;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        color: black;
+      }
+
+      .car-img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 10px 0 5px;
+        color: black;
+      }
+      .title1 {
+        position: absolute;
+        top: 35%;
+        left: 76%;
+        transform: translateY(-50%);
+        z-index: 2;
+      }
+      .title1 p {
+        font-size: 20px;
+        line-height: 1.6;
+        color: #f4f4f4;
+      }
+
+      .information {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 15px;
+      }
+
+      .stats {
+        margin-bottom: 15px;
+        color: black;
+      }
+
+      .stats p {
+        font-size: 16px;
+        margin: 5px 0;
+      }
+
+      .btn11 {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        background-color: black;
+        color: white;
+      }
+
+      .btn:hover {
+        background: linear-gradient(100deg, #292828, #493d3d);
+      }
+
+      footer {
+        width: 100%;
+        background-color: black;
+        color: white;
+        padding: 40px 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .us {
+        font-size: 24px;
+        font-weight: 600;
+        color: #e2c044;
+      }
+
+      .intro {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #cccccc;
+        margin-bottom: 6px;
+      }
+
+      footer .logo {
+        font-size: 40px;
+        color: white;
+        background: none;
+        -webkit-text-stroke: 0;
+        text-align: center;
+        letter-spacing: 5px;
+      }
+      .btn111 {
+        padding: 12px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        width: 170px;
+        font-family: "Montserrat", sans-serif;
+        color: white;
+        background-color: black;
+        border: 2px solid white;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn111:hover {
+        background: white;
+        color: black;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Carlux</div>
+      <nav>
+        <a href="Home.html">Home</a>
+        <a href="#">About</a>
+        <div class="list">
+          <a href="#">Cars</a>
+          <div class="listcars">
+            <a href="bmw.html">BMW</a>
+            <a href="#">Audi</a>
+            <a href="porshe.html">Porsche</a>
+            <a href="#">Mercedes</a>
+            <a href="#">Lamborghini</a>
+            <a href="#">Mclaren</a>
+          </div>
+        </div>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <div class="Car">
+      <img src="porshesymbol" alt="Porsche Background" />
+    </div>
+    <div class="title1">
+      <p>
+        “Born on the racetrack,<br />
+        Raised for the road,<br />
+        Every detail engineered,<br />
+        Every drive a statement,<br />
+        This is the soul of Porsche.”
+      </p>
+    </div>
+
+    <div class="heading">
+      <p>Predict Your Beast</p>
+    </div>
+
+    <div class="cards-container">
+      <div class="card">
+        <div class="heading1">Gasoline</div>
+        <img src="porshe911gts.jpg" class="car-img" />
+        <div class="title">911 Turbo</div>
+        <div class="information">Fuel: 11.1 l/100 km, CO₂: 254 g/km</div>
+        <div class="stats">
+          <p><strong>2.7 s</strong> 0-100 km/h</p>
+          <p><strong>478 kW / 650 PS</strong></p>
+          <p><strong>330 km/h</strong> Top speed</p>
+        </div>
+        <div class="btn11"><button class="btn">Explore</button></div>
+      </div>
+
+      <div class="card">
+        <div class="heading1">Gasoline</div>
+        <img src="123_white_bg.jpg" class="car-img" />
+        <div class="title">911 Carrera</div>
+        <div class="information">Fuel: 10.8 l/100 km, CO₂: 245 g/km</div>
+        <div class="stats">
+          <p><strong>4.2 s</strong> 0-100 km/h</p>
+          <p><strong>283 kW / 385 PS</strong></p>
+          <p><strong>293 km/h</strong> Top speed</p>
+        </div>
+        <div class="btn11"><button class="btn">Explore</button></div>
+      </div>
+
+      <div class="card">
+        <div class="heading1">Gasoline</div>
+        <img src="12345678.png" class="car-img" />
+        <div class="title">Panamera 4S</div>
+        <div class="information">
+          Fuel: 9.4-10.0 l/100 km, CO₂: 215-229 g/km
+        </div>
+        <div class="stats">
+          <p><strong>4.1 s</strong> 0-100 km/h</p>
+          <p><strong>324 kW / 440 PS</strong></p>
+          <p><strong>295 km/h</strong> Top speed</p>
+        </div>
+        <div class="btn11"><button class="btn">Explore</button></div>
+      </div>
+
+      <div class="card">
+        <div class="heading1">Gasoline</div>
+        <img src="images.jpeg" class="car-img" />
+        <div class="title">911 Carrera 4 GTS</div>
+        <div class="information">Fuel: 10.4 l/100 km, CO₂: 235 g/km</div>
+        <div class="stats">
+          <p><strong>3.3 s</strong> 0-100 km/h</p>
+          <p><strong>353 kW / 480 PS</strong></p>
+          <p><strong>309 km/h</strong> Top speed</p>
+        </div>
+        <div class="btn11"><button class="btn">Explore</button></div>
+      </div>
+
+      <div class="card">
+        <div class="heading1">Gasoline</div>
+        <img src="images (2).jpeg" class="car-img" />
+        <div class="title">911 Carrera S Cabriolet</div>
+        <div class="information">Fuel: 10.1 l/100 km, CO₂: 230 g/km</div>
+        <div class="stats">
+          <p><strong>3.9 s</strong> 0-100 km/h</p>
+          <p><strong>331 kW / 450 PS</strong></p>
+          <p><strong>306 km/h</strong> Top speed</p>
+        </div>
+        <div class="btn11"><button class="btn">Explore</button></div>
+      </div>
+
+      <div class="card">
+        <div class="heading1">Electric</div>
+        <img src="123456.png" class="car-img" />
+        <div class="title">Taycan 4S</div>
+        <div class="information">Power: 24.0-20.5 kWh/100 km, CO₂: 0 g/km</div>
+        <div class="stats">
+          <p><strong>4.0 s</strong> 0-100 km/h</p>
+          <p><strong>390 kW / 530 PS</strong></p>
+          <p><strong>250 km/h</strong> Top speed</p>
+        </div>
+        <div class="btn11"><button class="btn">Explore</button></div>
+      </div>
+
+      <div class="card">
+        <div class="heading1">Gasoline</div>
+        <img src="images (4).jpeg" class="car-img" />
+        <div class="title">911 Targa 4S</div>
+        <div class="information">Fuel: 10.3 l/100 km, CO₂: 234 g/km</div>
+        <div class="stats">
+          <p><strong>3.8 s</strong> 0-100 km/h</p>
+          <p><strong>331 kW / 450 PS</strong></p>
+          <p><strong>304 km/h</strong> Top speed</p>
+        </div>
+        <div class="btn11"><button class="btn">Explore</button></div>
+      </div>
+
+      <div class="card">
+        <div class="heading1">Gasoline</div>
+        <img src="w.jpg" class="car-img" />
+        <div class="title">718 Cayman GT4</div>
+        <div class="information">Fuel: 11.1 l/100 km, CO₂: 251 g/km</div>
+        <div class="stats">
+          <p><strong>4.4 s</strong> 0-100 km/h</p>
+          <p><strong>309 kW / 420 PS</strong></p>
+          <p><strong>304 km/h</strong> Top speed</p>
+        </div>
+        <div class="btn11"><button class="btn">Explore</button></div>
+      </div>
+
+      <div class="card">
+        <div class="heading1">Gasoline</div>
+        <img src="gt3rs.jpg" class="car-img" />
+        <div class="title">911 GT3 RS</div>
+        <div class="information">Fuel: 13.2 l/100 km, CO₂: 305 g/km</div>
+        <div class="stats">
+          <p><strong>3.2 s</strong> 0-100 km/h</p>
+          <p><strong>386 kW / 525 PS</strong></p>
+          <p><strong>296 km/h</strong> Top speed</p>
+        </div>
+        <div class="btn11"><button class="btn">Explore</button></div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-content">
+        <div class="us">About Us</div>
+        <p class="intro">
+          Carlux is a premium luxury car dealership known for its curated
+          selection of high-end vehicles from iconic brands like Porsche,
+          Lamborghini, BMW, Audi, and Mercedes-Benz. It stands out for offering
+          an elegant showroom experience, backed by a knowledgeable and
+          courteous staff that prioritizes customer satisfaction. Many buyers
+          praise Carlux for its smooth and transparent purchase process,
+          high-quality car presentation, and professional service. Customers
+          often mention the helpfulness of the sales team, quick response times,
+          and the overall luxury atmosphere that Carlux provides. However, some
+          have reported concerns about unexpected add-on fees, vehicle issues
+          post-purchase, and financing practices. Despite these occasional
+          drawbacks, Carlux remains a popular choice among car enthusiasts who
+          seek both performance and prestige.
+        </p>
+        <button class="btn111" onclick="location.href='contact.html';">
+          Contact Us
+        </button>
+        <br />
+        <div class="logo">Carlux</div>
+      </div>
+    </footer>
+  </body>
+</html>
